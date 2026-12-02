@@ -1,0 +1,42 @@
+{
+  "receita": {
+    "escolhido": "deriva",
+    "mape_backtest": {
+      "ingênuo": 0.08,
+      "ingênuo sazonal": 0.4815,
+      "deriva": 0.031,
+      "SARIMA": 0.0693,
+      "LightGBM": 0.0702
+    },
+    "melhora_sobre_deriva": {
+      "SARIMA": [
+        -0.0383,
+        0.0238
+      ],
+      "LightGBM": [
+        -0.0391,
+        0.0179
+      ]
+    }
+  },
+  "vendas": {
+    "escolhido": "deriva",
+    "mape_backtest": {
+      "ingênuo": 0.3659,
+      "ingênuo sazonal": 0.3883,
+      "deriva": 0.3847,
+      "SARIMA": 0.3381,
+      "LightGBM": 0.6137
+    },
+    "melhora_sobre_deriva": {
+      "SARIMA": [
+        0.0466,
+        0.0524
+      ],
+      "LightGBM": [
+        -0.229,
+        0.1233
+      ]
+    }
+  }
+}
