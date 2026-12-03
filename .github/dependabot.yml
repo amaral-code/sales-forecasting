@@ -9,3 +9,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # estas versões exigem Python 3.12; o projeto roda no 3.11
+    ignore:
+      - dependency-name: numpy
+        versions: [">=2.5"]
+      - dependency-name: scipy
+        versions: [">=1.18"]
