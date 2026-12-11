@@ -1,4 +1,6 @@
 """Sem futuro no treino, a escolha, os números do README e o que está versionado."""
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -74,3 +76,12 @@ def test_previsao_versionada_e_atual():
     n = T.lista().reset_index(drop=True).assign(mes=lambda x: x["mes"].astype(str))
     pd.testing.assert_frame_equal(d, n, check_dtype=False)
     assert d["mes"].unique().tolist() == ["2026-12", "2027-01", "2027-02"]
+
+
+@pytest.mark.xfail(strict=True, reason="achado: com 10 origens, os quantis 10%-90% dão intervalo estreito nas vendas")
+def test_intervalo_de_80_por_cento_acerta_perto_de_80_nas_vendas():
+    # 11 seeds do gerador, 12 meses de teste cada (experimentos/cobertura_do_intervalo.py)
+    r = pd.read_csv(Path(__file__).resolve().parents[1] / "resultados/cobertura_do_intervalo.csv")
+    t = r.groupby("serie")[["dentro", "meses"]].sum()
+    cobertura = t["dentro"] / t["meses"]
+    assert cobertura["vendas"] >= 0.75 and cobertura["receita"] >= 0.75
