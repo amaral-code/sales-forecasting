@@ -41,10 +41,17 @@ def escolher(nome: str) -> dict:
     return {"escolhido": escolhido, "mape": {m: float(e.mean()) for m, e in erro.items()}, "comparacao": comp, "tabelas": tabs}
 
 
+# Intervalo de 80% a partir de só 10 origens por mês do horizonte. Os quantis 10% e 90% de 10 valores ficam por dentro
+# das pontas: em 11 seeds do gerador, acertaram 70,5% dos meses nas vendas. Com a correção de amostra finita (a nova
+# observação cai entre o k-ésimo e o (n+1-k)-ésimo valor com chance (n+1-2k)/(n+1)), 80% pede quase as pontas: 5% e 95%.
+# Em 11 seeds: 78,0% nas vendas e 85,6% na receita (experimentos/cobertura_do_intervalo.py).
+QUANTIS = (0.05, 0.95)
+
+
 def faixas(t: pd.DataFrame) -> pd.DataFrame:
-    """Quantis 10% e 90% de real ÷ previsto no backtest, por mês do horizonte."""
+    """Quantis de real ÷ previsto no backtest, por mês do horizonte, com a correção de amostra finita (QUANTIS)."""
     r = (t["real"] / t["previsto"]).groupby(t["h"])
-    return pd.DataFrame({"baixo": r.quantile(0.1), "alto": r.quantile(0.9)})
+    return pd.DataFrame({"baixo": r.quantile(QUANTIS[0]), "alto": r.quantile(QUANTIS[1])})
 
 
 def com_intervalo(t: pd.DataFrame, f: pd.DataFrame) -> pd.DataFrame:

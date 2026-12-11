@@ -52,7 +52,7 @@ def test_escolha_gravada_e_a_da_regra(nome):
 def test_numeros_do_teste():
     t = {n: T.teste(n) for n in D.SERIES}
     assert round(A.mape_por_origem(t["receita"]).mean(), 3) == 0.026 and round(A.mape_por_origem(t["vendas"]).mean(), 3) == 0.394
-    assert T.cobertura("receita") == (11, 12) and T.cobertura("vendas") == (6, 12)
+    assert T.cobertura("receita") == (12, 12) and T.cobertura("vendas") == (7, 12)
 
 
 def test_sazonalidade_aparece_nos_leads():
@@ -78,7 +78,6 @@ def test_previsao_versionada_e_atual():
     assert d["mes"].unique().tolist() == ["2026-12", "2027-01", "2027-02"]
 
 
-@pytest.mark.xfail(strict=True, reason="achado: com 10 origens, os quantis 10%-90% dão intervalo estreito nas vendas")
 def test_intervalo_de_80_por_cento_acerta_perto_de_80_nas_vendas():
     # 11 seeds do gerador, 12 meses de teste cada (experimentos/cobertura_do_intervalo.py)
     r = pd.read_csv(Path(__file__).resolve().parents[1] / "resultados/cobertura_do_intervalo.csv")

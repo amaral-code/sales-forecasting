@@ -12,15 +12,15 @@ Gerado por `python -m previsao relatorio`.
 | SARIMA | 6,9% | 2,5% | 2,4% |
 | LightGBM | 7,0% | 3,7% | 3,8% |
 
-Intervalo de 80% no teste: 11 de 12 meses dentro.
+Intervalo de 80% no teste: 12 de 12 meses dentro.
 
 Próximo trimestre:
 
 | Mês | Previsto | Intervalo de 80% |
 | --- | ---: | ---: |
-| 2026-12 | R$ 949.015 | R$ 929.570 a R$ 983.972 |
-| 2027-01 | R$ 969.450 | R$ 934.124 a R$ 1.022.621 |
-| 2027-02 | R$ 989.886 | R$ 952.073 a R$ 1.070.346 |
+| 2026-12 | R$ 949.015 | R$ 927.392 a R$ 1.013.513 |
+| 2027-01 | R$ 969.450 | R$ 930.165 a R$ 1.044.098 |
+| 2027-02 | R$ 989.886 | R$ 941.378 a R$ 1.070.745 |
 
 ## Vendas
 
@@ -32,15 +32,15 @@ Próximo trimestre:
 | SARIMA | 33,8% | 29,6% | 17,1% |
 | LightGBM | 61,4% | 39,3% | 23,7% |
 
-Intervalo de 80% no teste: 6 de 12 meses dentro.
+Intervalo de 80% no teste: 7 de 12 meses dentro.
 
 Próximo trimestre:
 
 | Mês | Previsto | Intervalo de 80% |
 | --- | ---: | ---: |
-| 2026-12 | R$ 471.203 | R$ 245.441 a R$ 795.488 |
-| 2027-01 | R$ 473.830 | R$ 254.055 a R$ 717.042 |
-| 2027-02 | R$ 476.457 | R$ 242.280 a R$ 704.632 |
+| 2026-12 | R$ 471.203 | R$ 231.617 a R$ 867.629 |
+| 2027-01 | R$ 473.830 | R$ 239.077 a R$ 748.390 |
+| 2027-02 | R$ 476.457 | R$ 224.272 a R$ 762.824 |
 
 ## Sazonalidade (até nov/2025)
 
