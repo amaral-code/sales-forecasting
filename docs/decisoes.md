@@ -30,5 +30,6 @@
    80% pede quase as pontas. Com 5% e 95%: 78,0% nas vendas e 85,6% na receita. A troca foi feita depois do teste,
    por isso é desvio; o achado foi commitado como teste xfail antes do conserto.
 2. **"A sazonalidade some nas vendas" era falta de amostra.** Na seed 42, o mês não se separa do acaso nas vendas
-   (p = 0,67). No gerador, as vendas nascem dos leads, que têm sazonalidade forte. Em 11 seeds, com a mesma conta, o mês
-   aparece nas vendas com p < 0,05 em 5. A sazonalidade existe, fraca demais para 33 meses mostrarem sempre.
+   (p = 0,67). No gerador, as vendas nascem dos leads, que têm sazonalidade forte (p < 0,001 nas 11 seeds). Com o
+   mesmo teste do projeto em 11 seeds, as vendas dão p < 0,05 em só 1, mas p < 0,30 em 9; sem efeito nenhum, seriam
+   cerca de 3. A sazonalidade existe nas vendas, fraca demais para 33 meses separarem do acaso.
